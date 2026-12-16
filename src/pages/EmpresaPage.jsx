@@ -42,66 +42,66 @@ export function EmpresaPage() {
     }
   };
 
-  if (carregando) return <p className="text-sm text-stone-400">Carregando...</p>;
+  if (carregando) return <p className="text-sm text-fg-subtle">Carregando...</p>;
 
   return (
     <div className="max-w-xl space-y-4">
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-fg-subtle">
         Essas informações aparecem no cabeçalho de todos os orçamentos enviados.
       </p>
 
-      {erro && <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{erro}</p>}
+      {erro && <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2">{erro}</p>}
 
-      <form onSubmit={aoSubmeter} className="bg-white border border-stone-200 rounded p-5 space-y-3">
-        {erroForm && <p className="text-sm text-red-600">{erroForm}</p>}
+      <form onSubmit={aoSubmeter} className="bg-surface border border-white/10 rounded p-5 space-y-3">
+        {erroForm && <p className="text-sm text-red-400">{erroForm}</p>}
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">Nome da empresa</label>
+          <label className="block text-sm font-medium text-fg-muted mb-1.5">Nome da empresa</label>
           <input
             value={form.nome}
             onChange={atualizarCampo("nome")}
             required
-            className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1.5">Documento</label>
+            <label className="block text-sm font-medium text-fg-muted mb-1.5">Documento</label>
             <input
               value={form.documento}
               onChange={atualizarCampo("documento")}
-              className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+              className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1.5">Telefone</label>
+            <label className="block text-sm font-medium text-fg-muted mb-1.5">Telefone</label>
             <input
               value={form.telefone}
               onChange={atualizarCampo("telefone")}
-              className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+              className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
             />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">E-mail</label>
+          <label className="block text-sm font-medium text-fg-muted mb-1.5">E-mail</label>
           <input
             value={form.email}
             onChange={atualizarCampo("email")}
-            className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">Endereço</label>
+          <label className="block text-sm font-medium text-fg-muted mb-1.5">Endereço</label>
           <input
             value={form.endereco}
             onChange={atualizarCampo("endereco")}
-            className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
         <div className="flex items-center gap-3 pt-1">
-          <button type="submit" disabled={salvando} className="text-sm px-4 py-2 bg-stone-900 text-white rounded font-medium hover:bg-stone-800 disabled:opacity-60">
+          <button type="submit" disabled={salvando} className="text-sm px-4 py-2 bg-brand text-white rounded font-medium hover:bg-brand-hover disabled:opacity-60">
             {salvando ? "Salvando..." : "Salvar"}
           </button>
-          {salvo && <span className="text-sm text-emerald-600">Dados salvos.</span>}
+          {salvo && <span className="text-sm text-emerald-400">Dados salvos.</span>}
         </div>
       </form>
     </div>

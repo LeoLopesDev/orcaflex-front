@@ -32,51 +32,51 @@ export function DashboardPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-stone-500">Visão geral dos seus orçamentos</p>
+        <p className="text-sm text-fg-subtle">Visão geral dos seus orçamentos</p>
         <button
           onClick={() => navigate("/orcamentos/novo")}
-          className="flex items-center gap-1.5 bg-stone-900 text-white text-sm font-medium px-3.5 py-2 rounded hover:bg-stone-800"
+          className="flex items-center gap-1.5 bg-brand text-white text-sm font-medium px-3.5 py-2 rounded hover:bg-brand-hover"
         >
           <Plus size={15} />
           Novo orçamento
         </button>
       </div>
 
-      {erroDashboard && <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{erroDashboard}</p>}
+      {erroDashboard && <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2">{erroDashboard}</p>}
 
       {carregandoDashboard ? (
-        <p className="text-sm text-stone-400">Carregando métricas...</p>
+        <p className="text-sm text-fg-subtle">Carregando métricas...</p>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {metricas.map((m) => (
-            <div key={m.label} className="bg-white border border-stone-200 rounded p-4">
-              <p className="text-xs text-stone-500 mb-1">{m.label}</p>
+            <div key={m.label} className="bg-surface border border-white/10 rounded p-4">
+              <p className="text-xs text-fg-subtle mb-1">{m.label}</p>
               <p className="text-xl font-semibold">{m.value}</p>
             </div>
           ))}
         </div>
       )}
 
-      <div className="bg-white border border-stone-200 rounded">
-        <div className="px-4 py-3 border-b border-stone-200">
+      <div className="bg-surface border border-white/10 rounded">
+        <div className="px-4 py-3 border-b border-white/10">
           <h2 className="text-sm font-semibold">Orçamentos recentes</h2>
         </div>
-        <div className="divide-y divide-stone-100">
-          {carregandoLista && <p className="px-4 py-6 text-sm text-stone-400">Carregando...</p>}
+        <div className="divide-y divide-white/5">
+          {carregandoLista && <p className="px-4 py-6 text-sm text-fg-subtle">Carregando...</p>}
           {!carregandoLista && orcamentos.length === 0 && (
-            <p className="px-4 py-6 text-sm text-stone-400">Nenhum orçamento ainda.</p>
+            <p className="px-4 py-6 text-sm text-fg-subtle">Nenhum orçamento ainda.</p>
           )}
           {orcamentos.slice(0, 5).map((o) => (
             <button
               key={o.id}
               onClick={() => navigate(`/orcamentos/${o.id}`)}
-              className="w-full flex items-center justify-between px-4 py-3 hover:bg-stone-50 text-left"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-white/5 text-left"
             >
-              <span className="font-mono text-xs text-stone-400 w-12 shrink-0">#{o.numero}</span>
+              <span className="font-mono text-xs text-fg-subtle w-12 shrink-0">#{o.numero}</span>
               <span className="flex-1 text-sm font-medium truncate px-2">
                 {nomePorClienteId[o.clienteId] ?? "Cliente"}
               </span>
-              <span className="text-sm text-stone-600 mr-4">{formatarMoeda(o.total)}</span>
+              <span className="text-sm text-fg-muted mr-4">{formatarMoeda(o.total)}</span>
               <StatusBadge status={o.status} />
             </button>
           ))}

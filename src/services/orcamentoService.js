@@ -2,7 +2,9 @@ import { httpClient } from "../api/httpClient";
 import { ENDPOINTS } from "../api/endpoints";
 import { paraOrcamentoRequestDTO, daOrcamentoResponseDTO, daDashboardResponseDTO } from "../dto/orcamentoDTO";
 
-export const orcamentoService = {
+import { orcamentoServiceMock } from "./mocks/orcamentoService.mock";
+
+const orcamentoServiceReal = {
   async listar({ status, clienteId } = {}) {
     const { data } = await httpClient.get(ENDPOINTS.orcamentos.base, {
       params: {
@@ -52,3 +54,5 @@ export const orcamentoService = {
     return daDashboardResponseDTO(data);
   },
 };
+
+export const orcamentoService = import.meta.env.VITE_USE_MOCKS === "true" ? orcamentoServiceMock : orcamentoServiceReal;

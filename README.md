@@ -1,7 +1,7 @@
-# orcaflex-front
+# orca-pro-front
 
 Front reestruturado em camadas, alinhado aos endpoints reais do backend
-`orcaflex`. Projeto Vite completo e zerado.
+`orca-pro`. Projeto Vite completo e zerado.
 
 ## Como rodar
 
@@ -12,7 +12,7 @@ Front reestruturado em camadas, alinhado aos endpoints reais do backend
    ```
 
 2. Copie o `.env.example` para `.env` e ajuste a URL da API se necessário
-   (por padrão aponta para `http://localhost:8080/api`, batendo com a porta
+   (por padrão aponta para `http://localhost:8081/api`, batendo com a porta
    configurada no backend):
 
    ```bash
@@ -63,6 +63,22 @@ por fetch nativo no futuro — só `api/httpClient.js` mudaria.
 O caminho público `/orcamento/:token` bate com o `public-url-base` já
 configurado no `application.yml` do backend
 (`http://localhost:5173/orcamento`).
+
+## Tema visual
+
+Paleta e fontes ficam em **um só lugar**: o bloco `@theme` de `src/index.css`.
+Os componentes usam nomes semânticos, nunca hex:
+
+| Token | Uso | Hex |
+|---|---|---|
+| `bg-ink` | fundo da página | `#080B16` |
+| `bg-surface` / `bg-surface-2` | cards, sidebar / elementos elevados | `#0E1428` / `#161E3D` |
+| `bg-brand` / `hover:bg-brand-hover` | botões primários | `#2E5CE8` / `#2548C2` |
+| `text-brand-soft` | links, ícones, item ativo | `#5B8CFF` |
+| `text-fg` / `text-fg-muted` / `text-fg-subtle` | texto principal / secundário / legendas | `#F3F5FB` / `#B7BFD6` / `#8992A9` |
+
+Fontes: Space Grotesk (títulos, `font-display`), Inter (corpo), JetBrains Mono (`font-mono`).
+Para trocar a identidade visual, edite só os valores em `@theme`.
 
 ## O que ficou simplificado
 

@@ -2,7 +2,9 @@ import { httpClient } from "../api/httpClient";
 import { ENDPOINTS } from "../api/endpoints";
 import { paraClienteRequestDTO, daClienteResponseDTO } from "../dto/clienteDTO";
 
-export const clienteService = {
+import { clienteServiceMock } from "./mocks/clienteService.mock";
+
+const clienteServiceReal = {
   async listar(filtroNome) {
     const { data } = await httpClient.get(ENDPOINTS.clientes.base, {
       params: filtroNome ? { nome: filtroNome } : {},
@@ -29,3 +31,5 @@ export const clienteService = {
     await httpClient.delete(ENDPOINTS.clientes.porId(id));
   },
 };
+
+export const clienteService = import.meta.env.VITE_USE_MOCKS === "true" ? clienteServiceMock : clienteServiceReal;

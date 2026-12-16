@@ -2,7 +2,9 @@ import { httpClient } from "../api/httpClient";
 import { ENDPOINTS } from "../api/endpoints";
 import { paraEmpresaRequestDTO, daEmpresaResponseDTO } from "../dto/empresaDTO";
 
-export const empresaService = {
+import { empresaServiceMock } from "./mocks/empresaService.mock";
+
+const empresaServiceReal = {
   async obter() {
     const { data } = await httpClient.get(ENDPOINTS.empresa.base);
     return daEmpresaResponseDTO(data);
@@ -18,3 +20,5 @@ export const empresaService = {
     return daEmpresaResponseDTO(data);
   },
 };
+
+export const empresaService = import.meta.env.VITE_USE_MOCKS === "true" ? empresaServiceMock : empresaServiceReal;

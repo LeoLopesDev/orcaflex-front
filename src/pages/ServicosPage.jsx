@@ -33,27 +33,27 @@ export function ServicosPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-stone-500">Catálogo usado para preencher orçamentos mais rápido</p>
+        <p className="text-sm text-fg-subtle">Catálogo usado para preencher orçamentos mais rápido</p>
         <button
           onClick={() => setMostrarForm((s) => !s)}
-          className="flex items-center gap-1.5 bg-stone-900 text-white text-sm font-medium px-3.5 py-2 rounded hover:bg-stone-800"
+          className="flex items-center gap-1.5 bg-brand text-white text-sm font-medium px-3.5 py-2 rounded hover:bg-brand-hover"
         >
           <Plus size={15} />
           Novo serviço
         </button>
       </div>
 
-      {erro && <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{erro}</p>}
+      {erro && <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2">{erro}</p>}
 
       {mostrarForm && (
-        <form onSubmit={aoSubmeter} className="bg-white border border-stone-200 rounded p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {erroForm && <p className="col-span-2 sm:col-span-4 text-sm text-red-600">{erroForm}</p>}
+        <form onSubmit={aoSubmeter} className="bg-surface border border-white/10 rounded p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {erroForm && <p className="col-span-2 sm:col-span-4 text-sm text-red-400">{erroForm}</p>}
           <input
             placeholder="Nome do serviço"
             value={form.nome}
             onChange={atualizarCampo("nome")}
             required
-            className="col-span-2 border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="col-span-2 border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           />
           <input
             placeholder="Preço"
@@ -62,12 +62,12 @@ export function ServicosPage() {
             value={form.preco}
             onChange={atualizarCampo("preco")}
             required
-            className="border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           />
           <select
             value={form.unidade}
             onChange={atualizarCampo("unidade")}
-            className="border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+            className="border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
           >
             <option value="un">un</option>
             <option value="hora">hora</option>
@@ -75,25 +75,25 @@ export function ServicosPage() {
             <option value="visita">visita</option>
           </select>
           <div className="col-span-2 sm:col-span-4 flex justify-end gap-2">
-            <button type="button" onClick={() => setMostrarForm(false)} className="text-sm px-3 py-1.5 text-stone-600 hover:text-stone-900">
+            <button type="button" onClick={() => setMostrarForm(false)} className="text-sm px-3 py-1.5 text-fg-muted hover:text-fg">
               Cancelar
             </button>
-            <button type="submit" disabled={salvando} className="text-sm px-3.5 py-1.5 bg-stone-900 text-white rounded font-medium disabled:opacity-60">
+            <button type="submit" disabled={salvando} className="text-sm px-3.5 py-1.5 bg-brand text-white rounded font-medium disabled:opacity-60">
               {salvando ? "Salvando..." : "Salvar serviço"}
             </button>
           </div>
         </form>
       )}
 
-      <div className="bg-white border border-stone-200 rounded divide-y divide-stone-100">
-        {carregando && <p className="px-4 py-6 text-sm text-stone-400">Carregando...</p>}
-        {!carregando && servicos.length === 0 && <p className="px-4 py-6 text-sm text-stone-400">Nenhum serviço ainda.</p>}
+      <div className="bg-surface border border-white/10 rounded divide-y divide-white/5">
+        {carregando && <p className="px-4 py-6 text-sm text-fg-subtle">Carregando...</p>}
+        {!carregando && servicos.length === 0 && <p className="px-4 py-6 text-sm text-fg-subtle">Nenhum serviço ainda.</p>}
         {servicos.map((s) => (
           <div key={s.id} className="px-4 py-3 flex items-center justify-between">
             <p className="text-sm font-medium">{s.nome}</p>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-stone-600">{formatarMoeda(s.preco)} / {s.unidade}</span>
-              <button onClick={() => excluir(s.id)} className="text-stone-400 hover:text-red-600" aria-label="Excluir serviço">
+              <span className="text-sm text-fg-muted">{formatarMoeda(s.preco)} / {s.unidade}</span>
+              <button onClick={() => excluir(s.id)} className="text-fg-subtle hover:text-red-400" aria-label="Excluir serviço">
                 <Trash2 size={15} />
               </button>
             </div>

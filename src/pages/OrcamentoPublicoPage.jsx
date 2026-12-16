@@ -45,16 +45,16 @@ export function OrcamentoPublicoPage() {
 
   if (carregando) {
     return (
-      <div className="min-h-screen bg-stone-100 flex items-center justify-center">
-        <p className="text-sm text-stone-500">Carregando orçamento...</p>
+      <div className="min-h-screen bg-ink flex items-center justify-center">
+        <p className="text-sm text-fg-subtle">Carregando orçamento...</p>
       </div>
     );
   }
 
   if (erro && !orcamento) {
     return (
-      <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6">
-        <p className="text-sm text-stone-500 text-center">{erro}</p>
+      <div className="min-h-screen bg-ink flex items-center justify-center p-6">
+        <p className="text-sm text-fg-subtle text-center">{erro}</p>
       </div>
     );
   }
@@ -62,33 +62,33 @@ export function OrcamentoPublicoPage() {
   const decidido = ["APROVADO", "RECUSADO"].includes(orcamento.status);
 
   return (
-    <div className="min-h-screen bg-stone-100 flex justify-center py-8 px-4">
+    <div className="min-h-screen bg-ink flex justify-center py-8 px-4">
       <div className="w-full max-w-md">
-        <div className="bg-white border border-stone-200 rounded overflow-hidden">
-          <div className="p-5 border-b border-stone-100">
-            <div className="w-9 h-9 rounded bg-stone-900 flex items-center justify-center mb-3">
+        <div className="bg-surface border border-white/10 rounded overflow-hidden">
+          <div className="p-5 border-b border-white/5">
+            <div className="w-9 h-9 rounded bg-brand flex items-center justify-center mb-3">
               <Building2 size={16} className="text-white" />
             </div>
             <h1 className="text-base font-semibold">{orcamento.nomeEmpresa}</h1>
-            <p className="text-xs text-stone-500">{orcamento.telefoneEmpresa}</p>
+            <p className="text-xs text-fg-subtle">{orcamento.telefoneEmpresa}</p>
           </div>
 
-          <div className="p-5 border-b border-stone-100 flex items-center justify-between">
+          <div className="p-5 border-b border-white/5 flex items-center justify-between">
             <div>
-              <p className="text-xs text-stone-400 font-mono">Orçamento #{orcamento.numero}</p>
-              <p className="text-sm text-stone-600">Para {orcamento.nomeCliente}</p>
+              <p className="text-xs text-fg-subtle font-mono">Orçamento #{orcamento.numero}</p>
+              <p className="text-sm text-fg-muted">Para {orcamento.nomeCliente}</p>
             </div>
             <StatusBadge status={orcamento.status} />
           </div>
 
-          <div className="p-5 border-b border-stone-100 space-y-2">
+          <div className="p-5 border-b border-white/5 space-y-2">
             {orcamento.itens.map((item, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
                 <span>{item.descricao}</span>
-                <span className="text-stone-500">{item.quantidade} × {formatarMoeda(item.precoUnitario)}</span>
+                <span className="text-fg-subtle">{item.quantidade} × {formatarMoeda(item.precoUnitario)}</span>
               </div>
             ))}
-            <div className="pt-2 mt-2 border-t border-stone-100 text-sm text-stone-500">
+            <div className="pt-2 mt-2 border-t border-white/5 text-sm text-fg-subtle">
               Subtotal {formatarMoeda(orcamento.subtotal)} · Desconto {formatarMoeda(orcamento.desconto)}
             </div>
             <div className="flex items-center justify-between pt-1">
@@ -97,42 +97,42 @@ export function OrcamentoPublicoPage() {
             </div>
           </div>
 
-          <div className="p-5 border-b border-stone-100 text-sm space-y-2">
+          <div className="p-5 border-b border-white/5 text-sm space-y-2">
             <div className="flex justify-between">
-              <span className="text-stone-400">Validade</span>
+              <span className="text-fg-subtle">Validade</span>
               <span>{orcamento.validade || "—"}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-400">Prazo de execução</span>
+              <span className="text-fg-subtle">Prazo de execução</span>
               <span>{orcamento.prazoExecucao || "—"}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-400">Pagamento</span>
+              <span className="text-fg-subtle">Pagamento</span>
               <span>{orcamento.condicoesPagamento || "—"}</span>
             </div>
-            {orcamento.observacoes && <p className="text-stone-500 pt-1">{orcamento.observacoes}</p>}
+            {orcamento.observacoes && <p className="text-fg-subtle pt-1">{orcamento.observacoes}</p>}
           </div>
 
           <div className="p-5">
-            {erro && <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2 mb-3">{erro}</p>}
+            {erro && <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2 mb-3">{erro}</p>}
 
             {decidido ? (
-              <p className={`text-sm font-medium ${orcamento.status === "APROVADO" ? "text-emerald-700" : "text-red-700"}`}>
+              <p className={`text-sm font-medium ${orcamento.status === "APROVADO" ? "text-emerald-400" : "text-red-400"}`}>
                 {orcamento.status === "APROVADO"
                   ? "Você aprovou este orçamento. O prestador foi notificado."
                   : "Você recusou este orçamento. O prestador foi notificado."}
               </p>
             ) : declinando ? (
               <div className="space-y-2">
-                <label className="block text-sm text-stone-700">Motivo da recusa (opcional)</label>
+                <label className="block text-sm text-fg-muted">Motivo da recusa (opcional)</label>
                 <textarea
                   rows={2}
                   value={observacao}
                   onChange={(e) => setObservacao(e.target.value)}
-                  className="w-full border border-stone-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+                  className="w-full border border-white/15 rounded px-3 py-2 text-sm bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-brand"
                 />
                 <div className="flex gap-2">
-                  <button onClick={() => setDeclinando(false)} className="flex-1 flex items-center justify-center gap-1.5 text-sm px-4 py-2 border border-stone-300 rounded font-medium text-stone-700">
+                  <button onClick={() => setDeclinando(false)} className="flex-1 flex items-center justify-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted">
                     <ArrowLeft size={14} />
                     Voltar
                   </button>
@@ -150,7 +150,7 @@ export function OrcamentoPublicoPage() {
                 <button
                   onClick={() => setDeclinando(true)}
                   disabled={enviando}
-                  className="flex-1 flex items-center justify-center gap-1.5 text-sm px-4 py-2.5 border border-stone-300 rounded font-medium text-stone-700 hover:border-stone-400"
+                  className="flex-1 flex items-center justify-center gap-1.5 text-sm px-4 py-2.5 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
                 >
                   <X size={15} />
                   Recusar

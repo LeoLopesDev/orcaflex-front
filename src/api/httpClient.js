@@ -3,7 +3,7 @@ import axios from "axios";
 const TOKEN_STORAGE_KEY = "orca_pro_token";
 
 export const httpClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080/api",
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8081/api",
   headers: {
     "Content-Type": "application/json",
   },
@@ -27,7 +27,7 @@ httpClient.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
-      window.dispatchEvent(new CustomEvent("orcaflex:sessao-expirada"));
+      window.dispatchEvent(new CustomEvent("orca-pro:sessao-expirada"));
     }
     return Promise.reject(error);
   }

@@ -1,23 +1,26 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { ArrowLeft, Send, Eye } from "lucide-react";
+import { ArrowLeft, Eye, MessageCircle, Copy, Check } from "lucide-react";
 import { useOrcamento } from "../hooks/useOrcamento";
 import { useClientes } from "../hooks/useClientes";
+import { useEmpresa } from "../hooks/useEmpresa";
 import { StatusBadge } from "../components/StatusBadge";
 import { formatarMoeda } from "../utils/money";
 import { extrairMensagemDeErro } from "../utils/errorMessage";
-import { useState } from "react";
+import { construirLinkWhatsApp, montarMensagemOrcamento } from "../utils/whatsapp";
 
 export function OrcamentoDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { orcamento, carregando, erro, enviar, reabrir } = useOrcamento(id);
   const { clientes } = useClientes();
+  const { empresa } = useEmpresa();
   const [erroAcao, setErroAcao] = useState(null);
   const [executando, setExecutando] = useState(false);
+  const [linkCopiado, setLinkCopiado] = useState(false);
 
-  const nomeCliente = useMemo(
-    () => clientes.find((c) => c.id === orcamento?.clienteId)?.nome ?? "Cliente",
+  const cliente = useMemo(
+    () => clientes.find((c) => c.id === orcamento?.clienteId),
     [clientes, orcamento]
   );
 
@@ -33,72 +36,109 @@ export function OrcamentoDetailPage() {
     }
   };
 
-  if (carregando) return <p className="text-sm text-stone-400">Carregando...</p>;
-  if (erro) return <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{erro}</p>;
+  if (carregando) return <p className="text-sm text-fg-subtle">Carregando...</p>;
+  if (erro) return <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2">{erro}</p>;
   if (!orcamento) return null;
 
   const linkPublico = `${window.location.origin}/orcamento/${orcamento.tokenPublico}`;
 
+  const abrirWhatsApp = () => {
+    const mensagem = montarMensagemOrcamento({
+      nomeEmpresa: empresa?.nome ?? "nossa empresa",
+      numero: orcamento.numero,
+      nomeCliente: cliente?.nome,
+      total: orcamento.total,
+      linkPublico,
+    });
+    window.open(construirLinkWhatsApp(cliente?.telefone, mensagem), "_blank");
+  };
+
+  // No rascunho, enviar por WhatsApp também marca o orçamento como
+  // ENVIADO no backend — é o mesmo "enviar" de antes, só que a ação
+  // já deixa o cliente com a mensagem pronta pra abrir o WhatsApp.
+  const enviarPorWhatsApp = async () => {
+    setErroAcao(null);
+    setExecutando(true);
+    try {
+      await enviar();
+      abrirWhatsApp();
+    } catch (e) {
+      setErroAcao(extrairMensagemDeErro(e, "Não foi possível enviar o orçamento."));
+    } finally {
+      setExecutando(false);
+    }
+  };
+
+  const copiarLink = async () => {
+    try {
+      await navigator.clipboard.writeText(linkPublico);
+      setLinkCopiado(true);
+      setTimeout(() => setLinkCopiado(false), 2000);
+    } catch {
+      setErroAcao("Não foi possível copiar o link. Copie manualmente pela barra de endereço.");
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-3xl">
       <div className="flex items-center justify-between">
-        <button onClick={() => navigate("/orcamentos")} className="flex items-center gap-1.5 text-sm text-stone-500 hover:text-stone-800">
+        <button onClick={() => navigate("/orcamentos")} className="flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg">
           <ArrowLeft size={15} />
           Voltar
         </button>
         <StatusBadge status={orcamento.status} />
       </div>
 
-      {erroAcao && <p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{erroAcao}</p>}
+      {erroAcao && <p className="text-sm text-red-400 bg-red-500/10 rounded px-3 py-2">{erroAcao}</p>}
 
-      <div className="bg-white border border-stone-200 rounded p-5">
+      <div className="bg-surface border border-white/10 rounded p-5">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="text-xs text-stone-400 font-mono">Orçamento #{orcamento.numero}</p>
-            <h2 className="text-lg font-semibold">{nomeCliente}</h2>
+            <p className="text-xs text-fg-subtle font-mono">Orçamento #{orcamento.numero}</p>
+            <h2 className="text-lg font-semibold">{cliente?.nome ?? "Cliente"}</h2>
           </div>
           <div className="text-right">
-            <p className="text-xs text-stone-400">Total</p>
+            <p className="text-xs text-fg-subtle">Total</p>
             <p className="text-xl font-semibold">{formatarMoeda(orcamento.total)}</p>
           </div>
         </div>
 
-        <div className="divide-y divide-stone-100 border-t border-stone-100">
+        <div className="divide-y divide-white/5 border-t border-white/5">
           {orcamento.itens.map((item) => (
             <div key={item.id} className="flex items-center justify-between py-2 text-sm">
               <span>{item.descricao}</span>
-              <span className="text-stone-500">
+              <span className="text-fg-subtle">
                 {item.quantidade} × {formatarMoeda(item.precoUnitario)} = {formatarMoeda(item.subtotal)}
               </span>
             </div>
           ))}
         </div>
 
-        <div className="text-sm text-stone-500 mt-3">
+        <div className="text-sm text-fg-subtle mt-3">
           Subtotal {formatarMoeda(orcamento.subtotal)} · Desconto {formatarMoeda(orcamento.desconto)}
         </div>
 
         <div className="grid grid-cols-2 gap-4 mt-4 text-sm">
           <div>
-            <p className="text-stone-400 text-xs">Validade</p>
+            <p className="text-fg-subtle text-xs">Validade</p>
             <p>{orcamento.validade || "—"}</p>
           </div>
           <div>
-            <p className="text-stone-400 text-xs">Prazo de execução</p>
+            <p className="text-fg-subtle text-xs">Prazo de execução</p>
             <p>{orcamento.prazoExecucao || "—"}</p>
           </div>
           <div className="col-span-2">
-            <p className="text-stone-400 text-xs">Condições de pagamento</p>
+            <p className="text-fg-subtle text-xs">Condições de pagamento</p>
             <p>{orcamento.condicoesPagamento || "—"}</p>
           </div>
           {orcamento.observacoes && (
             <div className="col-span-2">
-              <p className="text-stone-400 text-xs">Observações</p>
+              <p className="text-fg-subtle text-xs">Observações</p>
               <p>{orcamento.observacoes}</p>
             </div>
           )}
           {orcamento.status === "RECUSADO" && orcamento.observacaoRecusa && (
-            <div className="col-span-2 bg-red-50 text-red-700 text-sm rounded p-3">
+            <div className="col-span-2 bg-red-500/10 text-red-400 text-sm rounded p-3">
               Motivo da recusa: {orcamento.observacaoRecusa}
             </div>
           )}
@@ -108,16 +148,23 @@ export function OrcamentoDetailPage() {
       <div className="flex flex-wrap gap-2">
         {orcamento.status === "RASCUNHO" && (
           <>
-            <Link to={`/orcamentos/${orcamento.id}/editar`} className="text-sm px-4 py-2 border border-stone-300 rounded font-medium text-stone-700 hover:border-stone-400">
+            <Link to={`/orcamentos/${orcamento.id}/editar`} className="text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25">
               Editar
             </Link>
             <button
-              onClick={() => executarAcao(enviar)}
-              disabled={executando}
-              className="flex items-center gap-1.5 text-sm px-4 py-2 bg-stone-900 text-white rounded font-medium hover:bg-stone-800 disabled:opacity-60"
+              onClick={copiarLink}
+              className="flex items-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
             >
-              <Send size={14} />
-              Enviar ao cliente
+              {linkCopiado ? <Check size={14} /> : <Copy size={14} />}
+              {linkCopiado ? "Link copiado" : "Copiar link"}
+            </button>
+            <button
+              onClick={enviarPorWhatsApp}
+              disabled={executando}
+              className="flex items-center gap-1.5 text-sm px-4 py-2 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 disabled:opacity-60"
+            >
+              <MessageCircle size={14} />
+              Enviar por WhatsApp
             </button>
           </>
         )}
@@ -126,35 +173,58 @@ export function OrcamentoDetailPage() {
             <button
               onClick={() => executarAcao(reabrir)}
               disabled={executando}
-              className="text-sm px-4 py-2 border border-stone-300 rounded font-medium text-stone-700 hover:border-stone-400 disabled:opacity-60"
+              className="text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25 disabled:opacity-60"
             >
               Voltar para rascunho
+            </button>
+            <button
+              onClick={copiarLink}
+              className="flex items-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
+            >
+              {linkCopiado ? <Check size={14} /> : <Copy size={14} />}
+              {linkCopiado ? "Link copiado" : "Copiar link"}
             </button>
             <a
               href={linkPublico}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-sm px-4 py-2 bg-stone-900 text-white rounded font-medium hover:bg-stone-800"
+              className="flex items-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
             >
               <Eye size={14} />
               Ver como o cliente vê
             </a>
+            <button
+              onClick={abrirWhatsApp}
+              className="flex items-center gap-1.5 text-sm px-4 py-2 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700"
+            >
+              <MessageCircle size={14} />
+              Reenviar por WhatsApp
+            </button>
           </>
         )}
         {["APROVADO", "RECUSADO"].includes(orcamento.status) && (
-          <a
-            href={linkPublico}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 text-sm px-4 py-2 border border-stone-300 rounded font-medium text-stone-700 hover:border-stone-400"
-          >
-            <Eye size={14} />
-            Ver página do cliente
-          </a>
+          <>
+            <button
+              onClick={copiarLink}
+              className="flex items-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
+            >
+              {linkCopiado ? <Check size={14} /> : <Copy size={14} />}
+              {linkCopiado ? "Link copiado" : "Copiar link"}
+            </button>
+            <a
+              href={linkPublico}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-sm px-4 py-2 border border-white/15 rounded font-medium text-fg-muted hover:border-white/25"
+            >
+              <Eye size={14} />
+              Ver página do cliente
+            </a>
+          </>
         )}
       </div>
 
-      <div className="bg-white border border-stone-200 rounded p-5">
+      <div className="bg-surface border border-white/10 rounded p-5">
         <h3 className="text-sm font-semibold mb-3">Histórico</h3>
         <div className="space-y-2 text-sm">
           <LinhaHistorico rotulo="Criado" />
@@ -175,9 +245,9 @@ export function OrcamentoDetailPage() {
 function LinhaHistorico({ rotulo, data }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="w-1.5 h-1.5 rounded-full bg-stone-400" />
+      <span className="w-1.5 h-1.5 rounded-full bg-fg-subtle" />
       <span className="flex-1">{rotulo}</span>
-      {data && <span className="text-stone-400 text-xs">{new Date(data).toLocaleString("pt-BR")}</span>}
+      {data && <span className="text-fg-subtle text-xs">{new Date(data).toLocaleString("pt-BR")}</span>}
     </div>
   );
 }

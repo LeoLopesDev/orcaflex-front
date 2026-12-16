@@ -1,8 +1,9 @@
 import { httpClient } from "../api/httpClient";
 import { ENDPOINTS } from "../api/endpoints";
 import { paraCadastroRequestDTO, paraLoginRequestDTO, daTokenResponseDTO } from "../dto/authDTO";
+import { authServiceMock } from "./mocks/authService.mock";
 
-export const authService = {
+const authServiceReal = {
   async cadastrar(form) {
     const { data } = await httpClient.post(ENDPOINTS.auth.cadastro, paraCadastroRequestDTO(form));
     return daTokenResponseDTO(data);
@@ -13,3 +14,5 @@ export const authService = {
     return daTokenResponseDTO(data);
   },
 };
+
+export const authService = import.meta.env.VITE_USE_MOCKS === "true" ? authServiceMock : authServiceReal;
