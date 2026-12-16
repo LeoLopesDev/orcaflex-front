@@ -12,7 +12,7 @@ Front reestruturado em camadas, alinhado aos endpoints reais do backend
    ```
 
 2. Copie o `.env.example` para `.env` e ajuste a URL da API se necessário
-   (por padrão aponta para `http://localhost:8081/api`, batendo com a porta
+   (por padrão aponta para `http://localhost:8080/api`, batendo com a porta
    configurada no backend):
 
    ```bash
