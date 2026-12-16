@@ -1,7 +1,7 @@
-# orca-pro-front
+# orcaflex-front
 
 Front reestruturado em camadas, alinhado aos endpoints reais do backend
-`orca-pro`. Projeto Vite completo e zerado.
+`orcaflex`. Projeto Vite completo e zerado.
 
 ## Como rodar
 

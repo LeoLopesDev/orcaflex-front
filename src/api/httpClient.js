@@ -27,7 +27,7 @@ httpClient.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
-      window.dispatchEvent(new CustomEvent("orca-pro:sessao-expirada"));
+      window.dispatchEvent(new CustomEvent("orcaflex:sessao-expirada"));
     }
     return Promise.reject(error);
   }

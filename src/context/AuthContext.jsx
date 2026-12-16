@@ -63,8 +63,8 @@ export function AuthProvider({ children }) {
       localStorage.removeItem(USUARIO_STORAGE_KEY);
       setUsuario(null);
     };
-    window.addEventListener("orca-pro:sessao-expirada", aoExpirar);
-    return () => window.removeEventListener("orca-pro:sessao-expirada", aoExpirar);
+    window.addEventListener("orcaflex:sessao-expirada", aoExpirar);
+    return () => window.removeEventListener("orcaflex:sessao-expirada", aoExpirar);
   }, []);
 
   const value = {
