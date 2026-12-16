@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import { authService } from "../services/authService";
 import { tokenStorage } from "../api/httpClient";
 
-const USUARIO_STORAGE_KEY = "orca_pro_usuario";
+const USUARIO_STORAGE_KEY = "orcaflex_usuario";
 
 const AuthContext = createContext(null);
 

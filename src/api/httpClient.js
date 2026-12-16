@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const TOKEN_STORAGE_KEY = "orca_pro_token";
+const TOKEN_STORAGE_KEY = "orcaflex_token";
 
 export const httpClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080/api",
